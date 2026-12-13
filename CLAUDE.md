@@ -97,9 +97,10 @@ Available: `fadeIn`, `fadeInUp`, `staggerContainer`, `scaleUp`, `slideInLeft`, `
 
 ## Forms
 
-Contact form uses Netlify Forms:
-1. `data-netlify="true"` on form element
-2. Hidden input: `<input type="hidden" name="form-name" value="contact" />`
+Contact form posts to Web3Forms (free plan), which emails submissions to sean@perrymanconsulting.com.
+- Endpoint and access key live at the top of `components/forms/ContactForm.tsx`
+- Spam honeypot: hidden `botcheck` checkbox
+- Netlify Forms is no longer used (its email notifications require a paid plan)
 
 ---
 
@@ -117,7 +118,7 @@ All in `lib/constants.ts`:
 ## Common Gotchas
 
 1. **Framer Motion + Server Components**: Wrap animated sections in a client component
-2. **Netlify Forms not working**: Check hidden `form-name` input exists
+2. **Contact form not emailing**: Check the Web3Forms access key in `ContactForm.tsx`
 3. **Tailwind classes not applying**: Check spelling against `@theme {}` in globals.css
 4. **External images**: Add domains to `next.config.ts` remotePatterns
 
@@ -129,7 +130,7 @@ Before shipping:
 - [ ] `npm run build` passes
 - [ ] Lighthouse performance > 90
 - [ ] Mobile nav works
-- [ ] Contact form submits to Netlify
+- [ ] Contact form submission arrives by email
 - [ ] No console errors
 
 ---

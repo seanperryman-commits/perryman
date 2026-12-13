@@ -4,6 +4,11 @@ import { useState, FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { CONTACT_FORM } from "@/lib/content";
 
+// Web3Forms delivers submissions to sean@perrymanconsulting.com.
+// The access key is public by design: it only identifies the destination inbox.
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const WEB3FORMS_ACCESS_KEY = "04d6d75b-8f5c-4560-8971-eeb48e774f16";
+
 type FormState = "idle" | "submitting" | "success" | "error";
 
 export function ContactForm() {
@@ -16,14 +21,39 @@ export function ContactForm() {
     const form = e.currentTarget;
     const formData = new FormData(form);
 
+    // Honeypot: real visitors never fill this hidden field.
+    if (formData.get("botcheck")) {
+      setFormState("success");
+      form.reset();
+      return;
+    }
+
+    const subjectValue = String(formData.get("subject") ?? "");
+    const subjectLabel =
+      CONTACT_FORM.subjects.find((s) => s.value === subjectValue)?.label ??
+      subjectValue;
+
     try {
-      const response = await fetch("/__forms.html", {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(formData as unknown as Record<string, string>).toString(),
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New website inquiry: ${subjectLabel}`,
+          from_name: "seanaperryman.com",
+          name: formData.get("name"),
+          email: formData.get("email"),
+          inquiry_type: subjectLabel,
+          message: formData.get("message"),
+        }),
       });
 
-      if (response.ok) {
+      const result = await response.json().catch(() => null);
+
+      if (response.ok && result?.success) {
         setFormState("success");
         form.reset();
       } else {
@@ -50,18 +80,17 @@ export function ContactForm() {
   return (
     <form
       name="contact"
-      method="POST"
-      data-netlify="true"
-      netlify-honeypot="bot-field"
       onSubmit={handleSubmit}
       className="space-y-4 sm:space-y-5 md:space-y-6"
     >
-      <input type="hidden" name="form-name" value="contact" />
-      <p className="hidden">
-        <label>
-          Don&apos;t fill this out: <input name="bot-field" />
-        </label>
-      </p>
+      <input
+        type="checkbox"
+        name="botcheck"
+        className="hidden"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+      />
 
       {formState === "error" && (
         <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-700">

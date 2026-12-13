@@ -90,26 +90,6 @@ export default function RootLayout({
       <body
         className={`${lora.variable} ${nunito.variable} antialiased`}
       >
-        {/* Hidden form for Netlify build-time detection */}
-        <form
-          name="contact"
-          data-netlify="true"
-          netlify-honeypot="bot-field"
-          hidden
-        >
-          <input type="hidden" name="form-name" value="contact" />
-          <input type="hidden" name="bot-field" />
-          <input type="text" name="name" />
-          <input type="email" name="email" />
-          <select name="subject">
-            <option value="consulting">Consulting Inquiry</option>
-            <option value="speaking">Speaking Request</option>
-            <option value="coaching">Executive Coaching</option>
-            <option value="other">Other</option>
-          </select>
-          <textarea name="message" />
-        </form>
-
         <Header />
         <main>{children}</main>
         <Footer />
