@@ -19,17 +19,17 @@ export function generateStaticParams() {
 
 const SERVICE_METADATA: Record<string, { title: string; description: string }> = {
   "public-speaking": {
-    title: "Speaking & Engagements",
+    title: "AI Policy & Governance Speaker",
     description:
       "Cutting through AI hype to deliver strategic insight—keynotes at major conferences and executive briefings that audiences describe as immediately actionable.",
   },
   "consulting": {
-    title: "Consulting",
+    title: "AI Governance & Policy Consulting",
     description:
       "Translating complex AI policy into business strategy. Governance frameworks, risk assessment, regulatory intelligence, and ethics that scale.",
   },
   "coaching": {
-    title: "Executive Coaching",
+    title: "Executive Coaching for Leaders",
     description:
       "One-on-one executive coaching for leaders navigating AI strategy, governance decisions, and organizational transformation with confidence.",
   },

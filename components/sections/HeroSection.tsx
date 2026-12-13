@@ -24,19 +24,19 @@ export function HeroSection() {
             animate="visible"
             variants={staggerContainer}
           >
-            <motion.p
+            <motion.h1
               variants={fadeInUp}
-              className="mb-4 text-lg font-medium text-white/70"
+              className="mb-4 font-body text-lg font-medium text-white/70"
             >
               {hero.name}
-            </motion.p>
+            </motion.h1>
 
-            <motion.h1
+            <motion.p
               variants={fadeInUp}
               className="font-heading text-[length:calc(var(--text-hero)*1.1)] font-black leading-tight tracking-tight text-white"
             >
               {hero.title}
-            </motion.h1>
+            </motion.p>
 
             <motion.p
               variants={fadeInUp}

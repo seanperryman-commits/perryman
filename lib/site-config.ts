@@ -8,11 +8,13 @@ export const SITE_CONFIG_SEO = {
   description:
     "Sean Perryman is an AI policy and governance advisor offering strategic consulting, executive coaching, and public speaking on responsible AI.",
   url: "https://seanaperryman.com",
-  ogImage: "/opengraph-image.png",
+  ogImage: "/opengraph-image",
+  image: "/images/headshots/sean-formal.jpg",
   email: "sean@perrymanconsulting.com",
   social: {
     linkedin: "https://www.linkedin.com/in/seanperryman",
     twitter: "https://x.com/SeanPerrymanVA",
+    substack: "https://thehumancostai.substack.com/",
   },
   keywords: [
     "AI policy",
@@ -34,7 +36,8 @@ export function buildPageMetadata(
 ): Metadata {
   const url = `${SITE_CONFIG_SEO.url}${path}`;
   return {
-    title,
+    // Absolute so nested segments (e.g. /services/[slug]) still get "| Sean Perryman"
+    title: { absolute: `${title} | ${SITE_CONFIG_SEO.name}` },
     description,
     alternates: { canonical: url },
     openGraph: {

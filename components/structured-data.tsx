@@ -6,9 +6,21 @@ function PersonSchema() {
     "@type": "Person",
     name: SITE_CONFIG_SEO.fullName,
     jobTitle: SITE_CONFIG_SEO.role,
+    alternateName: SITE_CONFIG_SEO.name,
     url: SITE_CONFIG_SEO.url,
+    image: `${SITE_CONFIG_SEO.url}${SITE_CONFIG_SEO.image}`,
+    description:
+      "AI policy and governance advisor. Former Global Head of AI Policy at Uber and former counsel on the House Oversight Committee. Licensed attorney and professor of AI governance.",
     email: `mailto:${SITE_CONFIG_SEO.email}`,
-    sameAs: [SITE_CONFIG_SEO.social.linkedin, SITE_CONFIG_SEO.social.twitter],
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "Vanderbilt University Law School",
+    },
+    sameAs: [
+      SITE_CONFIG_SEO.social.linkedin,
+      SITE_CONFIG_SEO.social.twitter,
+      SITE_CONFIG_SEO.social.substack,
+    ],
     knowsAbout: [
       "AI Policy",
       "AI Governance",
