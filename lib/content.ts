@@ -21,7 +21,7 @@ export const HERO_CONTENT = {
 // =============================================================================
 
 export const ABOUT_CONTENT = {
-  bio: "Sean Perryman works at the intersection of AI policy, corporate strategy, and ethical implementation. His career spans Capitol Hill, Silicon Valley, and law school classrooms. He translates congressional intent for engineers, explains technical constraints to policymakers, and helps executives understand when ethical concerns are actually business risks in disguise.",
+  bio: "Sean Perryman works at the intersection of AI policy, corporate strategy, and ethical implementation. His career spans Capitol Hill, Silicon Valley, and law school classrooms. He translates congressional intent for engineers, explains technical constraints to policymakers, and helps executives understand when ethical concerns are actually business risks in disguise. A Vanderbilt Law alum, Sean is a licensed attorney and professor of AI governance.",
   image: "/images/headshots/sean-formal.jpg",
 } as const;
 
@@ -30,7 +30,7 @@ export const CAREER_HIGHLIGHTS = [
     iconName: "Briefcase" as const,
     title: "Global Head of AI Policy at Uber",
     description:
-      "Uber's first Head of AI Policy; Authored Uber's first US and EU Algorithmic Transparency Reports.",
+      "Uber's first Global Head of AI Policy; authored Uber's first US and EU Algorithmic Transparency Reports.",
   },
   {
     iconName: "Users" as const,
@@ -141,7 +141,7 @@ export const CONTACT_FORM = {
     },
     email: {
       label: "Email",
-      placeholder: "your@email.com",
+      placeholder: "you@company.com",
     },
     subject: {
       label: "Subject",
@@ -200,7 +200,7 @@ export const VALUE_PROPOSITION = {
       heading: "Translating AI Policy Into Business Strategy",
       paragraphs: [
         "For over a decade, Sean Perryman has worked where technology policy, corporate strategy, and ethical implementation intersect. How will compliance requirements impact your product timeline? Where do cost-saving algorithms create legal or reputational risk? Sean connects policy to the strategic and ethical questions leaders are actually wrestling with.",
-        "From advising Congress on AI accountability to creating Uber\u2019s first algorithmic transparency reports, Sean has an unique breadth of knowledge on the AI ecosystem, spanning policy expertise, strategic foresight, and hands-on implementation experience.",
+        "From advising Congress on AI accountability to creating Uber\u2019s first algorithmic transparency reports, Sean has a unique breadth of knowledge on the AI ecosystem, spanning policy expertise, strategic foresight, and hands-on implementation experience.",
         "He helps leaders to understand what actually matters\u2014and how to act on it.",
       ],
     },
@@ -327,7 +327,7 @@ export const SPEAKING_SECTIONS = {
   cta: {
     heading: "Book Sean for Your Event",
     description:
-      "Expert briefings and educational talks tailored to your audience regardless of whether its board members, technical teams, or industry conferences. Complex topics made digestible and actionable.",
+      "Expert briefings and educational talks tailored to your audience, whether it\u2019s board members, technical teams, or industry conferences. Complex topics made digestible and actionable.",
     bullets: [
       'Keynotes that audiences call \u201Cimmediately actionable\u201D',
       "Executive workshops and team education",
@@ -430,7 +430,7 @@ export const CONSULTING_SECTIONS = {
       {
         title: "Ethical Clarity in Ambiguous Situations",
         description:
-          "Sean specializes in the gray areas. He works with organizations on he ethical questions that don\u2019t have obvious answers. He helps organizations think through tradeoffs and make defensible decisions when there\u2019s no perfect option.",
+          "Sean specializes in the gray areas. He works with organizations on the ethical questions that don\u2019t have obvious answers. He helps organizations think through tradeoffs and make defensible decisions when there\u2019s no perfect option.",
       },
       {
         title: "Regulatory Foresight, Not Just Compliance",
@@ -453,7 +453,7 @@ export const CONSULTING_SECTIONS = {
     label: "Featured Work",
     heading: "Uber AI Transparency Report",
     description:
-      "As Global Head of AI & Fairness Policy at Uber, Sean created the company\u2019s first EU Algorithmic Transparency Report\u2014a comprehensive public accounting of how algorithms shape platform decisions. As a core team member on Uber\u2019s first Civil Rights Assessment, he helped translate abstract principles of fairness into concrete practices.",
+      "As Global Head of AI Policy at Uber, Sean created the company\u2019s first EU Algorithmic Transparency Report\u2014a comprehensive public accounting of how algorithms shape platform decisions. As a core team member on Uber\u2019s first Civil Rights Assessment, he helped translate abstract principles of fairness into concrete practices.",
     attribution: "\u2014 Uber Technologies",
   },
   cta: {
@@ -480,7 +480,7 @@ export const COACHING_PROCESS = {
   heading: "How We Work",
   paragraphs: [
     "1:1 coaching engagements typically run 3-6 months with biweekly sessions. Between sessions, you\u2019re implementing\u2014I\u2019m available for real-time challenges as they emerge.",
-    "Group Coaching for groups of executives adopting, implementing with AI or managing teams through technological change.",
+    "Group coaching for executives adopting and implementing AI, or managing teams through technological change.",
     "As a certified executive coach with practitioner experience designing AI governance for global operations, advising Congress on algorithmic accountability, and teaching AI ethics at Vanderbilt Law, I bring both coaching methodology and hard-won expertise to leadership challenges that are fundamentally unprecedented. Also, as a leader and executive that has navigated personal and professional transitions, I work with you to achieve success in the face of challenging changes.",
   ],
 } as const;
